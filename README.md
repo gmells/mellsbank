@@ -34,6 +34,8 @@ This banking app was built to connect multiple bank accounts, provides real-time
 
 👉 **📂 Transactions**: Filterable, paginated history of all transactions across linked accounts.
 
+👉 **🔁 Bank Reconnect**: If a bank asks the user to sign in again (Plaid `ITEM_LOGIN_REQUIRED`), the dashboard flags it and reopens Plaid Link in update mode to fix it.
+
 👉 **🔄 Real-Time Sync**: Instant updates reflected across all views after bank actions or transfers.
 
 👉 **📱 Responsive Design**: Optimized for seamless use across desktop, tablet, and mobile devices.
@@ -81,36 +83,15 @@ npm install
 
 **Set Up Environment Variables**
 
-Create a new file named .env in the root of your project and add the following content:
+Copy the template and fill it in:
 
 ```bash
-#NEXT
-NEXT_PUBLIC_SITE_URL=
-
-#APPWRITE
-NEXT_PUBLIC_APPWRITE_ENDPOINT=https://cloud.appwrite.io/v1
-NEXT_PUBLIC_APPWRITE_PROJECT=
-APPWRITE_DATABASE_ID=
-APPWRITE_USER_COLLECTION_ID=
-APPWRITE_BANK_COLLECTION_ID=
-APPWRITE_TRANSACTION_COLLECTION_ID=
-APPWRITE_SECRET=
-
-#PLAID
-PLAID_CLIENT_ID=
-PLAID_SECRET=
-PLAID_ENV=
-PLAID_PRODUCTS=
-PLAID_COUNTRY_CODES=
-
-#DWOLLA
-DWOLLA_KEY=
-DWOLLA_SECRET=
-DWOLLA_BASE_URL=https://api-sandbox.dwolla.com
-DWOLLA_ENV=sandbox
+cp .env.example .env
 ```
 
-Replace the placeholder values with your actual respective account credentials. You can obtain these credentials by signing up on the [Appwrite](https://appwrite.io/), [Plaid](https://plaid.com/en-gb/) and [Dwolla](https://www.dwolla.com/)
+You need free sandbox accounts on [Appwrite](https://appwrite.io/) (auth + database with `users`, `banks` and `transactions` collections), [Plaid](https://plaid.com/) and [Dwolla](https://www.dwolla.com/). The Appwrite server key goes in `NEXT_APPWRITE_KEY`. `SENTRY_AUTH_TOKEN` is optional (source-map upload only).
+
+Without the keys the app still builds and starts, and signed-out visitors are sent to the sign-in page; signing in, linking banks and transfers need the keys.
 
 **Running the Project**
 

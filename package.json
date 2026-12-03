@@ -22,7 +22,7 @@
     "clsx": "^2.1.1",
     "dwolla-v2": "^3.4.0",
     "lucide-react": "^0.460.0",
-    "next": "15.0.3",
+    "next": "^15.5.29",
     "node-appwrite": "^14.2.0",
     "nodemon": "^3.1.9",
     "plaid": "^31.1.0",
@@ -42,7 +42,7 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
-    "eslint-config-next": "15.0.3",
+    "eslint-config-next": "^15.5.29",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"

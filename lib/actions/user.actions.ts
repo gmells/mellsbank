@@ -163,10 +163,37 @@ export const createLinkToken = async (user: User) => {
     }  catch (error) {
         console.log(error);
       }
-    
-    
-    
-    
+};
+
+// Link token for Plaid Link "update mode", used when a bank returns
+// ITEM_LOGIN_REQUIRED. The access token never leaves the server: the client
+// only sends the bank's Appwrite document id, and we check it belongs to the
+// signed-in user.
+export const createUpdateLinkToken = async ({
+    appwriteItemId,
+}: {
+    appwriteItemId: string;
+}) => {
+    try {
+        const user = await getLoggedInUser();
+        if (!user) return { error: "Not signed in" };
+
+        const bank: Bank | undefined = await getBank({ documentId: appwriteItemId });
+        if (!bank || bank.userId !== user.$id) return { error: "Bank not found" };
+
+        const response = await plaidClient.linkTokenCreate({
+            user: { client_user_id: user.$id },
+            client_name: `${user.firstName} ${user.lastName}`,
+            language: 'en',
+            country_codes: ['US'] as CountryCode[],
+            access_token: bank.accessToken,
+        });
+
+        return { link_token: response.data.link_token };
+    } catch (error) {
+        console.error("Error creating update link token:", error);
+        return { error: "Could not start the reconnect. Try again later." };
+    }
 };
 
 

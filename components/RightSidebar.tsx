@@ -4,8 +4,14 @@ import React from "react";
 import BankCard from "./BankCard";
 import { countTransactionCategories } from "@/lib/utils";
 import Category from "./Category";
+import ReconnectButton from "./ReconnectButton";
 
-const RightSidebar = ({ user, transactions, banks }: RightSidebarProps) => {
+const RightSidebar = ({
+  user,
+  transactions,
+  banks,
+  banksNeedingUpdate = [],
+}: RightSidebarProps) => {
   const categories: CategoryCount[] = countTransactionCategories(transactions);
 
   return (
@@ -60,10 +66,26 @@ const RightSidebar = ({ user, transactions, banks }: RightSidebarProps) => {
           </div>
         )}
 
+        {banksNeedingUpdate.length > 0 && (
+          <div className="mt-6 flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4">
+            <p className="text-14 text-gray-700">
+              {banksNeedingUpdate.length === 1
+                ? "One of your banks needs you to sign in again before we can show it."
+                : `${banksNeedingUpdate.length} of your banks need you to sign in again before we can show them.`}
+            </p>
+            {banksNeedingUpdate.map((bank) => (
+              <ReconnectButton
+                key={bank.appwriteItemId}
+                appwriteItemId={bank.appwriteItemId}
+              />
+            ))}
+          </div>
+        )}
+
         <div className="mt-10 flex flex-1 flex-col gap-6">
           <h2 className="header-2">Top categories</h2>
           <div className="space-y-5">
-            {categories.map((category, index) => (
+            {categories.map((category) => (
               <Category key={category.name} category={category} />
             ))}
           </div>
