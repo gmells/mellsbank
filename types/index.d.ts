@@ -1,8 +1,9 @@
 /* eslint-disable no-unused-vars */
 
+// Next 15: page params and searchParams are Promises.
 declare type SearchParamProps = {
-  params: { [key: string]: string };
-  searchParams: { [key: string]: string | string[] | undefined };
+  params: Promise<{ [key: string]: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 // ========================================
@@ -214,10 +215,15 @@ declare interface FooterProps {
   type?: 'mobile' | 'desktop';
 }
 
+declare type BankNeedingUpdate = {
+  appwriteItemId: string;
+};
+
 declare interface RightSidebarProps {
   user: User;
   transactions: Transaction[];
   banks: Bank[] & Account[];
+  banksNeedingUpdate?: BankNeedingUpdate[];
 }
 
 declare interface SiderbarProps {
